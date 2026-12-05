@@ -20,12 +20,12 @@ export function meta(path) {
   if (r.page === 'case') {
     const c = cases[r.slug];
     return {
-      title: `${c.org} : ${c.title[0].toLowerCase()}${c.title.slice(1)} | Enzo Delhaye Wolff`,
+      title: `${c.org} : ${c.title[0].toLowerCase()}${c.title.slice(1)} | Enzo DELHAYE WOLFF`,
       description: c.summary.length > 160 ? `${c.summary.slice(0, 157).replace(/\s+\S*$/, '')}…` : c.summary,
       canonical: `${site.url}/parcours/${c.slug}`,
     };
   }
-  return { title: 'Destination injoignable | Enzo Delhaye Wolff', description: "Cette adresse ne mène nulle part sur le portfolio d'Enzo Delhaye Wolff. Retour à la route.", canonical: null };
+  return { title: 'Destination injoignable | Enzo DELHAYE WOLFF', description: "Cette adresse ne mène nulle part sur le portfolio d'Enzo DELHAYE WOLFF. Retour à la route.", canonical: null };
 }
 
 export const staticPaths = ['/', ...Object.keys(cases).map((s) => `/parcours/${s}`)];

@@ -32,7 +32,7 @@ export default function Header() {
       <Link href="/" className="frame__home">
         <Mark id="mark-head" className="frame__mark" />
         <Roll>DAMIOSKI</Roll>
-        <span className="sr-only">, Enzo Delhaye Wolff, accueil</span>
+        <span className="sr-only">, Enzo DELHAYE WOLFF, accueil</span>
       </Link>
       <button
         type="button"

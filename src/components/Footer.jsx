@@ -99,7 +99,7 @@ export default function Footer() {
           ))}
         </ul>
         <p className="contact__small mono">
-          © {year} {site.name}, alias {site.handle}. Composé en Geist et Geist Mono.
+          © {year} {site.signature}, alias {site.handle}. Composé en Geist et Geist Mono.
         </p>
       </div>
     </footer>

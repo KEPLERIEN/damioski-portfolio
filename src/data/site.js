@@ -2,17 +2,18 @@
 // Les années des diplômes ne figuraient pas sur l'ancien site : elles ne sont pas affichées.
 
 export const site = {
-  name: 'Enzo Delhaye Wolff',
+  name: 'Enzo DELHAYE WOLFF',
+  signature: 'Enzo Delhaye Wolff', // forme courante, pour le pied de page
   first: 'Enzo',
-  last: ['Delhaye', 'Wolff'],
+  last: ['DELHAYE', 'WOLFF'],
   handle: 'DAMIOSKI',
   host: 'enzo.delhaye-wolff',
   role: 'Administrateur systèmes et réseaux',
   url: 'https://portfolio.damioski.de',
   email: 'admin@damioski.de',
-  title: 'Enzo Delhaye Wolff, administrateur systèmes et réseaux',
+  title: 'Enzo DELHAYE WOLFF, administrateur systèmes et réseaux',
   description:
-    "Enzo Delhaye Wolff (DAMIOSKI), administrateur systèmes et réseaux en alternance chez Winoa France et étudiant en Bachelor ASRBD à l'EPSI Grenoble.",
+    "Enzo DELHAYE WOLFF (DAMIOSKI), administrateur systèmes et réseaux en alternance chez Winoa France et étudiant en Bachelor ASRBD à l'EPSI Grenoble.",
   now: {
     org: 'Winoa France',
     place: 'Le Cheylas, Isère',

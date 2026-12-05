@@ -43,7 +43,7 @@ export default function Home() {
             w={1200}
             h={1500}
             sizes="(min-width: 1024px) 44vw, 100vw"
-            alt="Portrait d'Enzo Delhaye Wolff, bras croisés devant une haie, en fin de journée"
+            alt="Portrait d'Enzo DELHAYE WOLFF, bras croisés devant une haie, en fin de journée"
             eager
           />
         </figure>
