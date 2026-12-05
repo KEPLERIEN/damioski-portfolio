@@ -1,5 +1,6 @@
 import nodemailer from 'nodemailer';
 import dotenv from 'dotenv';
+import { contactMail } from './mailTemplate.js';
 
 // Charger les variables d'environnement
 dotenv.config({ path: './.env', debug: true });
@@ -38,7 +39,6 @@ const transporter = nodemailer.createTransport({
  * @param {string} message - Contenu du message
  * @returns {Promise} - Promesse avec le résultat de l'envoi
  */
-const escapeHtml = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 export const sendEmail = async (rawName, rawEmail, rawMessage) => {
   // Champs du formulaire : longueur bornée, pas de retour à la ligne dans les en-têtes.
@@ -52,20 +52,15 @@ export const sendEmail = async (rawName, rawEmail, rawMessage) => {
       user: EMAIL_USER
     });
 
-    // Options de l'email
+    // Options de l'email (gabarit dans mailTemplate.js)
+    const { html, text, subject } = contactMail({ name, email, message });
     const mailOptions = {
       from: `"${name} via Portfolio" <${EMAIL_USER}>`,
       to: EMAIL_USER, // destinataire (vous-même)
       replyTo: email,
-      subject: `Nouveau message du portfolio - ${name}`,
-      html: `
-        <h2>Nouveau message de contact</h2>
-        <p><strong>Nom:</strong> ${escapeHtml(name)}</p>
-        <p><strong>Email:</strong> ${escapeHtml(email)}</p>
-        <h3>Message:</h3>
-        <p>${escapeHtml(message).replace(/\n/g, '<br>')}</p>
-      `,
-      text: `Nouveau message de contact\n\nNom: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
+      subject,
+      html,
+      text
     };
 
     // Envoyer l'email

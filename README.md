@@ -30,7 +30,7 @@ Site en ligne : [portfolio.damioski.de](https://portfolio.damioski.de)
 
 ## Installation
 
-Prérequis : [Node.js](https://nodejs.org/) 18 ou plus récent.
+Prérequis : [Node.js](https://nodejs.org/) 20 ou plus récent (exigé par Nodemailer 10).
 
 ```bash
 git clone https://github.com/KEPLERIEN/damioski-portfolio.git

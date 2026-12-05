@@ -36,5 +36,8 @@
   "allowScripts": {
     "@swc/core@1.11.21": true,
     "esbuild@0.25.3": true
+  },
+  "engines": {
+    "node": ">=20"
   }
 }
