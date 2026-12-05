@@ -1,5 +1,5 @@
 // Section « Où suis-je ? » : dernière position envoyée par mon téléphone (OwnTracks),
-// arrondie à 200 m côté serveur. La carte (MapLibre, fonds OpenFreeMap recolorés aux
+// arrondie à 5 km côté serveur. La carte (MapLibre, fonds OpenFreeMap recolorés aux
 // couleurs du site) n'est chargée qu'à l'approche de la section.
 import { useEffect, useRef, useState } from 'react';
 
@@ -94,7 +94,7 @@ export default function WhereAmI() {
           <span className="title__b" data-split="lines">en ce moment ?</span>
         </h2>
         <p className="where__lead" data-reveal="up">
-          Ma position en direct, envoyée par mon téléphone et arrondie à 200 mètres avant d’arriver ici.
+          Ma position en direct, envoyée par mon téléphone et arrondie à 5 kilomètres avant d’arriver ici.
           La position exacte ne quitte jamais le serveur.
         </p>
       </header>

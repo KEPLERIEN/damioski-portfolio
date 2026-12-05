@@ -304,7 +304,7 @@ export default function Home() {
       {/* DISPONIBILITÉS : les créneaux libres, lus dans le calendrier Nextcloud (CalDAV) */}
       <Availability />
 
-      {/* POSITION : dernière position du téléphone (OwnTracks), arrondie à 200 m côté serveur */}
+      {/* POSITION : dernière position du téléphone (OwnTracks), arrondie à 5 km côté serveur */}
       <WhereAmI />
     </>
   );

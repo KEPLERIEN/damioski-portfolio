@@ -14,7 +14,7 @@ Site en ligne : [portfolio.damioski.de](https://portfolio.damioski.de)
 - **Études de cas** : une page par expérience (`/parcours/winoa`, `/parcours/rttb`).
 - **Ambiances** : la page passe d'une palette à l'autre au fil du scroll (nuit violette, papier, noir, NETZWERK). Chaque étude de cas porte les couleurs de l'entreprise : charte Winoa (logos officiels, extrait vidéo du site du Cheylas) et identité RTTB (bandeau multicolore, rouge).
 - **Disponibilités** : la section « Quand suis-je disponible ? » lit les plages occupées des agendas Nextcloud en CalDAV, côté serveur, chacune dans la couleur de son agenda (nom de l'agenda au survol), et propose un jour libre via le formulaire de contact. Les journées entières sont ignorées, et aucun titre ni détail de rendez-vous n'est transmis au navigateur.
-- **Où suis-je ?** : ma position en direct, envoyée par mon téléphone (OwnTracks) et arrondie à 200 m côté serveur, sur une carte recolorée dans la nuit violette du site, avec le nom de la commune et ma vitesse. Chaque nouvelle position est poussée à la page dès son arrivée (Server-Sent Events), sans recharger. La position exacte n'est ni gardée ni transmise au navigateur.
+- **Où suis-je ?** : ma position en direct, envoyée par mon téléphone (OwnTracks) et arrondie à 5 km côté serveur, sur une carte recolorée dans la nuit violette du site, avec le nom de la commune et ma vitesse. Chaque nouvelle position est poussée à la page dès son arrivée (Server-Sent Events), sans recharger. La position exacte n'est ni gardée ni transmise au navigateur.
 - **Animations** : sections ancrées au scroll, textes qui se révèlent, transitions entre pages.
 - **Version douce** : quand les animations sont désactivées dans le système (`prefers-reduced-motion`), les fondus et les ancrages restent, les déplacements, zooms et boucles disparaissent, et la vidéo ne démarre pas seule.
 - **Rendu statique** : chaque page est pré-générée en HTML au build, pour le référencement et un affichage rapide.
@@ -27,7 +27,7 @@ Site en ligne : [portfolio.damioski.de](https://portfolio.damioski.de)
 - Pré-rendu SSR au build (`scripts/prerender.mjs`)
 - Images responsives WebP + JPEG générées avec [sharp](https://sharp.pixelplumbing.com/) (`scripts/images.mjs`)
 - Formulaire de contact : route `/api/sendMail` servie par Vite, envoi SMTP avec [Nodemailer](https://nodemailer.com/)
-- Position : route `/api/location` (réception OwnTracks, arrondi à 200 m, nom du lieu via Nominatim) et flux en direct `/api/location/stream` (Server-Sent Events), carte [MapLibre GL](https://maplibre.org/) avec les fonds [OpenFreeMap](https://openfreemap.org/), chargée à l'approche de la section
+- Position : route `/api/location` (réception OwnTracks, arrondi à 5 km, nom du lieu via Nominatim) et flux en direct `/api/location/stream` (Server-Sent Events), carte [MapLibre GL](https://maplibre.org/) avec les fonds [OpenFreeMap](https://openfreemap.org/), chargée à l'approche de la section
 - Disponibilités : route `/api/availability`, requêtes CalDAV (`REPORT` free-busy-query) vers Nextcloud, cache de 5 minutes
 
 ## Installation
@@ -61,7 +61,7 @@ CALDAV_EXCLUDE=
 LOCATION_USER=owntracks
 LOCATION_PASS=mot-de-passe-long-et-aleatoire
 # Facultatif : zones privées « lat,lon,rayon_m,Libellé » séparées par des « ; ».
-# Dans une zone, la position est arrondie à 5 km et le libellé remplace le nom du lieu.
+# Dans une zone, le libellé remplace le nom du lieu et la vitesse n'est pas transmise.
 LOCATION_PRIVATE=
 # Facultatif : User-Agent envoyé à Nominatim (idéalement avec une adresse de contact)
 LOCATION_UA=

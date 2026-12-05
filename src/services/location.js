@@ -6,7 +6,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 
 const FILE = path.resolve('data/location.json');
-const STEP = 200; // taille de la grille d'arrondi, en mètres
+const STEP = 5000; // taille de la grille d'arrondi, en mètres
 const M_PER_DEG = 111320;
 
 export const locationConfigured = () => Boolean(process.env.LOCATION_USER && process.env.LOCATION_PASS);
@@ -37,7 +37,7 @@ const distance = (aLat, aLon, bLat, bLon) => {
 };
 
 // Zones privées facultatives : LOCATION_PRIVATE="lat,lon,rayon_m,Libellé;…". Dans une zone,
-// la position est arrondie à 5 km et le libellé remplace le nom du lieu.
+// le libellé remplace le nom du lieu et la vitesse n'est pas transmise.
 function privateZone(lat, lon) {
   for (const raw of (process.env.LOCATION_PRIVATE || '').split(';')) {
     const [zLat, zLon, radius, ...label] = raw.split(',').map((x) => x.trim());
@@ -109,7 +109,7 @@ export async function recordLocation(msg) {
   if (prev && new Date(prev.at) >= at) return false; // message en retard (file d'attente du téléphone)
 
   const zone = privateZone(lat, lon);
-  const radius = zone ? 5000 : STEP;
+  const radius = STEP;
   const [sLat, sLon] = snap(lat, lon, radius);
   const sameCell = prev && prev.lat === sLat && prev.lon === sLon;
   const place = zone || (sameCell && prev.place) || (await placeName(sLat, sLon)) || null;

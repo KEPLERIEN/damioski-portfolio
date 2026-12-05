@@ -56,7 +56,7 @@ function availabilityApi(req, res, next) {
 }
 
 // Route /api/location (section « Où suis-je ? ») : POST depuis OwnTracks (authentification
-// Basic), GET pour le site, qui ne reçoit que la position arrondie à 200 m.
+// Basic), GET pour le site, qui ne reçoit que la position arrondie à 5 km.
 function locationApi(req, res, next) {
   const route = req.url.split('?')[0]
   if (route === '/api/location/stream' && req.method === 'GET') return locationStream(req, res)

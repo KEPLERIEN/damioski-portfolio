@@ -9,7 +9,7 @@ import { prefersReducedMotion } from '../engine/env.js';
 setWorkerUrl(workerUrl);
 
 const STYLE = 'https://tiles.openfreemap.org/styles/dark';
-const ZOOM = 14.2;
+const ZOOM = 11.4; // la zone de 5 km tient dans la carte, même sur téléphone
 
 const INK = {
   bg: '#0e0620',
@@ -76,7 +76,7 @@ function disc({ lat, lon, radius }, steps = 72) {
 }
 
 // Zoom pour que la zone tienne confortablement dans la carte.
-const zoomFor = (radius) => (radius > 1000 ? 10.4 : ZOOM);
+const zoomFor = (radius) => (radius > 5000 ? 10.4 : ZOOM);
 
 export function createMap(container, pos) {
   const calm = prefersReducedMotion();
