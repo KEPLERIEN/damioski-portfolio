@@ -1,9 +1,11 @@
 import { Link } from '../router';
-import { site, hops, soft, skills, netzwerk, numbers, tools, cases } from '../data/site';
+import { site, hops, sideJobs, soft, skills, netzwerk, numbers, tools, cases } from '../data/site';
+import Availability from '../components/Availability';
 import Picture from '../components/Picture';
 import Mark from '../components/Mark';
 import SkillVisual from '../components/SkillVisual';
 import { WinoaLogo } from '../components/WinoaBrand';
+import { RttbStripe } from '../components/RttbBrand';
 
 // Couleur d'une lettre le long du coucher de soleil (violet → rose → orange).
 const STOPS = [[176, 124, 255], [255, 95, 162], [255, 138, 61]];
@@ -227,6 +229,7 @@ export default function Home() {
                       <WinoaLogo className="work__logo" />
                     </span>
                   )}
+                  {c.brand === 'rttb' && <RttbStripe className="work__stripe" />}
                 </div>
                 <div className="work__meta">
                   <span className="work__org">{c.org}</span>
@@ -255,7 +258,7 @@ export default function Home() {
               </>
             );
             return (
-              <li key={h.id} className={`hop${h.current ? ' hop--current' : ''}${h.case ? ' hop--case' : ''}${h.id === 'winoa' ? ' hop--winoa' : ''}`} data-reveal="up">
+              <li key={h.id} className={`hop${h.current ? ' hop--current' : ''}${h.case ? ' hop--case' : ''}${h.id === 'winoa' ? ' hop--winoa' : ''}${h.id === 'rttb' ? ' hop--rttb' : ''}`} data-reveal="up">
                 {h.case ? (
                   <Link href={`/parcours/${h.case}`} className="hop__row">{inner}</Link>
                 ) : (
@@ -265,7 +268,33 @@ export default function Home() {
             );
           })}
         </ol>
+
+        {/* À côté des études : le commerce et le premier stage, plus discrets que la route */}
+        <div className="side">
+          <header className="side__head">
+            <h3 className="side__title">À côté des études</h3>
+            <p className="side__lead" data-reveal="up">
+              En parallèle du lycée puis du BTS, des années de vente et de service client : le relationnel que j’apporte aujourd’hui aux utilisateurs.
+            </p>
+          </header>
+          <ul className="side__list">
+            {sideJobs.map((j) => (
+              <li key={j.id} className="side__item" data-reveal="up">
+                <p className="side__meta mono">
+                  <span>{j.dates}</span>
+                  <span className="side__sector">{j.sector}</span>
+                </p>
+                <h4 className="side__job">{j.title}</h4>
+                <p className="side__org">{j.org}, {j.city}</p>
+                <p className="side__text">{j.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
+
+      {/* DISPONIBILITÉS : les créneaux libres, lus dans le calendrier Nextcloud (CalDAV) */}
+      <Availability />
     </>
   );
 }

@@ -1,6 +1,8 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react-swc'
 import dotenv from 'dotenv'
+import fs from 'node:fs'
+import path from 'node:path'
 
 dotenv.config()
 
@@ -30,6 +32,46 @@ function mailApi(req, res, next) {
   })()
 }
 
+// Route /api/availability (section « Quand suis-je disponible ? ») : plages occupées lues
+// dans le calendrier Nextcloud en CalDAV. Sans configuration CalDAV, répond 503.
+function availabilityApi(req, res, next) {
+  if (req.url.split('?')[0] !== '/api/availability' || req.method !== 'GET') return next()
+  ;(async () => {
+    res.setHeader('Content-Type', 'application/json')
+    try {
+      const { availabilityConfigured, getAvailability } = await import('./src/services/availability.js')
+      if (!availabilityConfigured()) {
+        res.statusCode = 503
+        return res.end(JSON.stringify({ error: 'Calendrier non configuré.' }))
+      }
+      const data = await getAvailability()
+      res.setHeader('Cache-Control', 'public, max-age=300')
+      res.end(JSON.stringify(data))
+    } catch (error) {
+      console.error('Erreur /api/availability :', error.message)
+      res.statusCode = 502
+      res.end(JSON.stringify({ error: 'Calendrier injoignable.' }))
+    }
+  })()
+}
+
+// `vite preview` : sert la page pré-rendue de chaque route (dist/parcours/rttb/index.html…)
+// au lieu de l'accueil, et 404.html (statut 404) pour une adresse inconnue.
+function prerendered(req, res, next) {
+  if (req.method !== 'GET' && req.method !== 'HEAD') return next()
+  const url = decodeURIComponent(req.url.split('?')[0])
+  if (url.startsWith('/api/') || path.extname(url)) return next()
+  const file = path.join('dist', url, 'index.html')
+  if (!path.resolve(file).startsWith(path.resolve('dist'))) return next()
+  if (fs.existsSync(file)) {
+    req.url = path.posix.join(url, 'index.html')
+    return next()
+  }
+  res.statusCode = 404
+  res.setHeader('Content-Type', 'text/html; charset=utf-8')
+  res.end(fs.readFileSync(path.join('dist', '404.html')))
+}
+
 export default defineConfig({
   server: {
     port: 4545,
@@ -45,8 +87,8 @@ export default defineConfig({
     react(),
     {
       name: 'api-middleware',
-      configureServer(server) { server.middlewares.use(mailApi) },
-      configurePreviewServer(server) { server.middlewares.use(mailApi) },
+      configureServer(server) { server.middlewares.use(mailApi); server.middlewares.use(availabilityApi) },
+      configurePreviewServer(server) { server.middlewares.use(mailApi); server.middlewares.use(availabilityApi); server.middlewares.use(prerendered) },
     },
   ],
 })

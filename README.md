@@ -12,7 +12,8 @@ Site en ligne : [portfolio.damioski.de](https://portfolio.damioski.de)
 
 - **Accueil** : hero avec le nom en très grand, présentation, compétences en cartes empilées (réseau, systèmes, services, dev), chiffres, section DAMIOSKI NETZWERK avec les logos des services du homelab, parcours complet et formulaire de contact.
 - **Études de cas** : une page par expérience (`/parcours/winoa`, `/parcours/rttb`).
-- **Ambiances** : la page passe d'une palette à l'autre au fil du scroll (nuit violette, papier, noir, NETZWERK). L'étude Winoa suit la charte graphique Winoa (couleurs, logos officiels, extrait vidéo du site du Cheylas).
+- **Ambiances** : la page passe d'une palette à l'autre au fil du scroll (nuit violette, papier, noir, NETZWERK). Chaque étude de cas porte les couleurs de l'entreprise : charte Winoa (logos officiels, extrait vidéo du site du Cheylas) et identité RTTB (bandeau multicolore, rouge).
+- **Disponibilités** : la section « Quand suis-je disponible ? » lit les plages occupées des agendas Nextcloud en CalDAV, côté serveur, chacune dans la couleur de son agenda (nom de l'agenda au survol), et propose un jour libre via le formulaire de contact. Les journées entières sont ignorées, et aucun titre ni détail de rendez-vous n'est transmis au navigateur.
 - **Animations** : sections ancrées au scroll, textes qui se révèlent, transitions entre pages.
 - **Version douce** : quand les animations sont désactivées dans le système (`prefers-reduced-motion`), les fondus et les ancrages restent, les déplacements, zooms et boucles disparaissent, et la vidéo ne démarre pas seule.
 - **Rendu statique** : chaque page est pré-générée en HTML au build, pour le référencement et un affichage rapide.
@@ -25,6 +26,7 @@ Site en ligne : [portfolio.damioski.de](https://portfolio.damioski.de)
 - Pré-rendu SSR au build (`scripts/prerender.mjs`)
 - Images responsives WebP + JPEG générées avec [sharp](https://sharp.pixelplumbing.com/) (`scripts/images.mjs`)
 - Formulaire de contact : route `/api/sendMail` servie par Vite, envoi SMTP avec [Nodemailer](https://nodemailer.com/)
+- Disponibilités : route `/api/availability`, requêtes CalDAV (`REPORT` free-busy-query) vers Nextcloud, cache de 5 minutes
 
 ## Installation
 
@@ -36,14 +38,25 @@ cd damioski-portfolio
 npm install
 ```
 
-Pour le formulaire de contact, créer un fichier `.env` à la racine (il n'est pas versionné) :
+Créer un fichier `.env` à la racine (il n'est pas versionné) :
 
 ```
+# Formulaire de contact (SMTP)
 EMAIL_HOST=smtp.exemple.com
 EMAIL_PORT=465
 EMAIL_USER=adresse@exemple.com
 EMAIL_PASS=mot-de-passe-application
+
+# Disponibilités (CalDAV Nextcloud). La racine suffit : tous les agendas d'événements du compte
+# sont trouvés et additionnés. On peut aussi donner un ou plusieurs agendas précis (séparés par des virgules).
+CALDAV_URL=https://nextcloud.exemple.com/remote.php/dav
+CALDAV_USER=utilisateur
+CALDAV_PASS=mot-de-passe-application-nextcloud
+# Facultatif : agendas à ignorer (nom affiché ou identifiant), séparés par des virgules
+CALDAV_EXCLUDE=
 ```
+
+Sans configuration CalDAV, la section des disponibilités affiche un message et renvoie vers le formulaire de contact.
 
 ## Scripts
 
@@ -51,7 +64,7 @@ EMAIL_PASS=mot-de-passe-application
 | --- | --- |
 | `npm run dev` | Serveur de développement sur [localhost:4545](http://localhost:4545) |
 | `npm run build` | Build client + build SSR + pré-rendu de chaque page dans `dist/` (avec `404.html`) |
-| `npm run preview` | Sert le build et l'API du formulaire de contact |
+| `npm run preview` | Sert le build (page pré-rendue de chaque route, `404.html` sinon) et les routes `/api` |
 | `npm run images` | Régénère les images responsives après le remplacement d'une photo |
 | `npm run lint` | Vérification ESLint |
 
@@ -73,14 +86,14 @@ damioski-portfolio/
 │   ├── engine/           # Scroll, révélations, transitions de page, cycle de vie onPage()
 │   ├── motion/           # Animations : ancrages, ambiances, film, compteurs…
 │   ├── pages/            # Home, Case (études de cas), NotFound
-│   ├── services/         # Envoi des e-mails (Nodemailer)
+│   ├── services/         # Envoi des e-mails (Nodemailer), disponibilités (CalDAV)
 │   ├── styles/           # tokens.css, base.css, site.css
 │   ├── router.jsx        # Routeur client
 │   ├── routes.js         # Liste des routes (titres, descriptions)
 │   ├── entry-server.jsx  # Entrée du rendu serveur
 │   └── main.jsx          # Entrée client
 ├── TODO.md               # Prochaines évolutions
-└── vite.config.js        # Config Vite + route /api/sendMail
+└── vite.config.js        # Config Vite + routes /api/sendMail et /api/availability
 ```
 
 Le contenu se modifie dans `src/data/site.js` : pas besoin de toucher aux composants pour changer un texte, une expérience ou une compétence.
@@ -92,7 +105,7 @@ npm run build
 npm run preview
 ```
 
-`dist/` contient une page HTML pré-rendue par route. Le formulaire de contact a besoin du serveur Vite (`npm run preview`) ou d'un équivalent qui expose `/api/sendMail`.
+`dist/` contient une page HTML pré-rendue par route. Le formulaire de contact et les disponibilités ont besoin du serveur Vite (`npm run preview`) ou d'un équivalent qui expose `/api/sendMail` et `/api/availability`.
 
 ## Licence
 

@@ -3,11 +3,13 @@ import { cases, hops } from '../data/site';
 import Picture from '../components/Picture';
 import Film from '../components/Film';
 import { WinoaLogo, WinoaDots } from '../components/WinoaBrand';
+import { RttbStripe } from '../components/RttbBrand';
 
 // Ambiances de la page : celles du site, ou celles de la marque de l'entreprise (charte Winoa).
 const MOODS = {
   default: { dark: 'night', light: 'paper' },
   winoa: { dark: 'winoa', light: 'winoa-light' },
+  rttb: { dark: 'rttb', light: 'rttb-light' },
 };
 
 export default function Case({ slug }) {
@@ -15,6 +17,7 @@ export default function Case({ slug }) {
   const next = cases[c.next];
   const mood = MOODS[c.brand] || MOODS.default;
   const winoa = c.brand === 'winoa';
+  const rttb = c.brand === 'rttb';
   return (
     <article className={`case${c.brand ? ` case--${c.brand}` : ''}`}>
       <header className="case__head" data-mood={mood.dark}>
@@ -22,6 +25,12 @@ export default function Case({ slug }) {
           <div className="case__brand" data-reveal="fade" data-intro>
             <WinoaLogo className="case__logo" eager />
             <WinoaDots className="case__dots" />
+          </div>
+        )}
+        {rttb && (
+          <div className="case__brand case__brand--rttb" data-reveal="fade" data-intro>
+            <RttbStripe className="case__stripe" />
+            <p className="case__regie">Régie des Transports<br />du Territoire de Belfort</p>
           </div>
         )}
         {/* La route en miniature : où se situe ce saut dans le parcours */}
@@ -48,6 +57,7 @@ export default function Case({ slug }) {
         </dl>
       </header>
 
+      {rttb && <RttbStripe className="case__line" />}
       <figure className="case__media" data-anchor="case-media" data-mood={mood.dark}>
         <div className="case__media-frame">
           <Picture {...c.image} sizes="(min-width: 1024px) 80vw, 100vw" eager />
@@ -69,6 +79,12 @@ export default function Case({ slug }) {
         {winoa && (
           <p className="case__signoff" data-reveal="up">
             <WinoaLogo tone="grey" className="case__signoff-logo" />
+          </p>
+        )}
+        {rttb && (
+          <p className="case__signoff case__signoff--rttb" data-reveal="up">
+            <RttbStripe className="case__signoff-stripe" />
+            <span className="mono">Régie des Transports du Territoire de Belfort, réseau Optymo</span>
           </p>
         )}
       </div>

@@ -82,7 +82,7 @@ export const sendEmail = async (rawName, rawEmail, rawMessage) => {
 export const verifyConnection = async () => {
   try {
     console.log('Vérification de la connexion SMTP...');
-    const result = await transporter.verify();
+    await transporter.verify();
     console.log('Connexion au serveur SMTP établie avec succès');
     return { success: true };
   } catch (error) {

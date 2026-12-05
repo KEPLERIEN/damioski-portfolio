@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { site } from '../data/site';
 import Mark from './Mark';
 
@@ -8,6 +8,17 @@ export default function Footer() {
   const [form, setForm] = useState(empty);
   const [status, setStatus] = useState('idle'); // idle | sending | sent | error
   const [error, setError] = useState('');
+
+  // La section « Quand suis-je disponible ? » pré-remplit le message avec le jour choisi.
+  useEffect(() => {
+    const prefill = (e) => {
+      setForm((f) => ({ ...f, message: e.detail }));
+      setStatus('idle');
+      setTimeout(() => document.getElementById('f-name')?.focus({ preventScroll: true }), 900);
+    };
+    window.addEventListener('contact:prefill', prefill);
+    return () => window.removeEventListener('contact:prefill', prefill);
+  }, []);
 
   const change = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
 

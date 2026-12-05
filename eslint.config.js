@@ -5,7 +5,7 @@ import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
 
 export default [
-  { ignores: ['dist'] },
+  { ignores: ['dist', 'dist-ssr', '.shots'] },
   {
     files: ['**/*.{js,jsx}'],
     languageOptions: {
@@ -29,10 +29,18 @@ export default [
       ...react.configs['jsx-runtime'].rules,
       ...reactHooks.configs.recommended.rules,
       'react/jsx-no-target-blank': 'off',
+      'react/prop-types': 'off', // pas de PropTypes dans le projet
+      // React 18 ne connaît pas fetchPriority : l'attribut HTML s'écrit en minuscules.
+      'react/no-unknown-property': ['error', { ignore: ['fetchpriority'] }],
       'react-refresh/only-export-components': [
         'warn',
         { allowConstantExport: true },
       ],
     },
+  },
+  // Fichiers exécutés par Node (serveur Vite, scripts de build, services) : globals Node.
+  {
+    files: ['vite.config.js', 'scripts/**/*.{js,mjs}', 'src/services/**/*.js'],
+    languageOptions: { globals: globals.node },
   },
 ]

@@ -16,6 +16,45 @@ function Rack() {
   );
 }
 
+// Console d'administration du tenant : comptes Entra ID, puis postes gérés par Intune.
+function Tenant() {
+  const users = [
+    ['AT', 'atelier-07', 'Production'],
+    ['CO', 'compta', 'Bureaux'],
+    ['AC', 'accueil', 'Bureaux'],
+  ];
+  const devices = [
+    ['PC-ATELIER-07', 'conforme', 'ok'],
+    ['PC-COMPTA-02', 'conforme', 'ok'],
+    ['PC-ACCUEIL-01', 'mise à jour', 'wait'],
+  ];
+  return (
+    <div className="viz-tenant">
+      <p className="viz-tenant__bar">Entra ID <span>· utilisateurs</span></p>
+      <ul className="viz-tenant__users">
+        {users.map(([i, n, g], k) => (
+          <li key={n} style={{ '--d': `${k * 0.6}s` }}>
+            <span className="viz-tenant__avatar">{i}</span>
+            <span className="viz-tenant__name">{n}</span>
+            <span className="viz-tenant__group">{g}</span>
+            <span className="viz-tenant__mfa">MFA ✓</span>
+          </li>
+        ))}
+      </ul>
+      <p className="viz-tenant__bar">Intune <span>· appareils</span></p>
+      <ul className="viz-tenant__devices">
+        {devices.map(([n, st, kind]) => (
+          <li key={n} className={`is-${kind}`}>
+            <span className="viz-tenant__dot" />
+            <span className="viz-tenant__name">{n}</span>
+            <span className="viz-tenant__state">{st}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 function Terminal() {
   return (
     <pre className="viz-term">
@@ -38,7 +77,7 @@ function Code() {
       <span className="viz-code__k">0 3 * * *</span> /opt/scripts/backup.sh{'\n\n'}
       <span className="viz-code__k">SELECT</span> nom, poste{'\n'}
       <span className="viz-code__k">FROM</span> utilisateurs{'\n'}
-      <span className="viz-code__k">WHERE</span> site = <span className="viz-code__s">'Le Cheylas'</span>;
+      <span className="viz-code__k">WHERE</span> site = <span className="viz-code__s">{"'Le Cheylas'"}</span>;
     </pre>
   );
 }
@@ -48,6 +87,7 @@ export default function SkillVisual({ kind }) {
     <div className={`skill__viz skill__viz--${kind}`} aria-hidden="true">
       {kind === 'topology' && <Topology />}
       {kind === 'rack' && <Rack />}
+      {kind === 'tenant' && <Tenant />}
       {kind === 'terminal' && <Terminal />}
       {kind === 'code' && <Code />}
     </div>

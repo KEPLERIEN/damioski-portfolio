@@ -90,6 +90,46 @@ export const layers = [
   { n: 1, name: 'Physique', items: ['Remplacement CPU, RAM et stockage serveur'] },
 ];
 
+// À côté des études : stage d'observation et emplois en commerce (source : CV v3).
+export const sideJobs = [
+  {
+    id: 'cine-leman',
+    title: 'Agent d’accueil polyvalent',
+    org: 'Ciné Léman',
+    city: 'Thonon-les-Bains (74)',
+    dates: 'oct. 2023 → juin 2026',
+    sector: 'Cinéma',
+    text: 'Caisse et réception des commandes, contrôle des billets et placement en salle, entretien des 8 salles, ouverture et fermeture du cinéma.',
+  },
+  {
+    id: 'carrefour',
+    title: 'Employé polyvalent',
+    org: 'Carrefour Market',
+    city: 'Thonon-les-Bains (74)',
+    dates: 'mars → juin 2024',
+    sector: 'Grande surface',
+    text: 'Caisse, facing, mise en rayon et réception des commandes, aide à la clientèle en plusieurs langues.',
+  },
+  {
+    id: 'monoprix',
+    title: 'Employé polyvalent',
+    org: 'Monoprix Chablais Parc',
+    city: 'Annemasse (74)',
+    dates: 'mai 2022 → juil. 2023',
+    sector: 'Grande surface',
+    text: 'Caisse, facing et mise en rayon, aide à la clientèle en plusieurs langues.',
+  },
+  {
+    id: 'tilt',
+    title: 'Vente et maintenance informatique',
+    org: 'TILT Informatique',
+    city: 'Thonon-les-Bains (74)',
+    dates: 'juin 2018',
+    sector: 'Stage d’observation',
+    text: 'Une semaine en boutique en classe de 4e : vente et réparation d’équipements informatiques. Le premier contact avec le métier.',
+  },
+];
+
 export const soft = [
   { name: 'Résoudre', text: 'Analyser une panne, en trouver la cause, appliquer une solution adaptée.' },
   { name: 'Organiser', text: 'Mener plusieurs projets en parallèle en tenant délais et budgets.' },
@@ -147,6 +187,7 @@ export const cases = {
   },
   rttb: {
     slug: 'rttb',
+    brand: 'rttb', // affichage aux couleurs de la RTTB (bandeau multicolore, rouge, d'après rttb.fr)
     hop: 3,
     org: 'RTTB',
     title: 'Une API et un réseau cartographié',
@@ -196,8 +237,16 @@ export const skills = [
     title: 'Systèmes',
     osi: 'couches 1, 3 et 5',
     text: "Installer, maintenir et automatiser les serveurs, jusqu'au remplacement d'une barrette de RAM.",
-    items: ['Ubuntu Server, Windows Server', 'Switchs virtuels Hyper-V', 'CRON et services systemd', 'Remplacement CPU, RAM et stockage serveur'],
+    items: ['Ubuntu Server, Windows Server', 'Active Directory', 'Hyper-V et VMware ESXi', 'CRON et services systemd', 'Remplacement CPU, RAM et stockage serveur'],
     visual: 'rack',
+  },
+  {
+    id: 'cloud',
+    title: 'Microsoft 365 et cloud',
+    osi: 'identités et postes',
+    text: 'Gérer les comptes, les licences et les postes de travail depuis le cloud Microsoft.',
+    items: ['Entra ID', 'Intune', 'Azure', 'Suite Office'],
+    visual: 'tenant',
   },
   {
     id: 'services',
@@ -236,7 +285,8 @@ export const numbers = [
   { value: 7, label: 'couches du modèle OSI pratiquées' },
   { value: 4, label: 'services auto-hébergés dans le homelab' },
   { value: 2, label: 'entreprises : RTTB, puis Winoa France' },
+  { value: 3, label: 'emplois en commerce, à côté des études' },
 ];
 
 // Bandeau défilant : les outils du quotidien.
-export const tools = ['pfSense', 'Cisco', 'Hyper-V', 'Ubuntu Server', 'Windows Server', 'NGINX', 'WireGuard', 'OpenVPN', 'Certbot', 'Postfix', 'Docker', 'MariaDB'];
+export const tools = ['pfSense', 'Cisco', 'Hyper-V', 'VMware ESXi', 'Ubuntu Server', 'Windows Server', 'Active Directory', 'Microsoft 365', 'Entra ID', 'Intune', 'Azure', 'NGINX', 'WireGuard', 'Certbot', 'Postfix', 'Docker', 'MariaDB'];

@@ -14,6 +14,8 @@ const MOODS = {
   paper: { bg: '#f3eee7', fg: '#1d1620', muted: '#5f5763', dim: '#857c89', line: 'rgba(29,22,32,0.14)', accent: '#b23c0a', card: '#e8e1d8' },
   winoa: { bg: '#1f2627', fg: '#f3f6f6', muted: '#b3bfc1', dim: '#7f8c8f', line: 'rgba(243,246,246,0.14)', accent: '#59cd84', card: '#2a3335' },
   'winoa-light': { bg: '#f4f7f6', fg: '#1d1d1b', muted: '#5a676a', dim: '#7d898c', line: 'rgba(29,29,27,0.12)', accent: '#1e7a45', card: '#e6eceb' },
+  rttb: { bg: '#1d1d1b', fg: '#ffffff', muted: '#bdbdbd', dim: '#8a8a8a', line: 'rgba(255,255,255,0.14)', accent: '#ff5c74', card: '#2a2a28' },
+  'rttb-light': { bg: '#f6f6f4', fg: '#1d1d1b', muted: '#575757', dim: '#858585', line: 'rgba(29,29,27,0.13)', accent: '#a10025', card: '#e9e9e6' },
   netz: { bg: '#120c1c', fg: '#f6f1fb', muted: '#bdb2cf', dim: '#8e84a3', line: 'rgba(246,241,251,0.13)', accent: '#f6c47a', card: '#1c1529' },
 };
 const KEYS = ['bg', 'fg', 'muted', 'dim', 'line', 'accent', 'card'];
