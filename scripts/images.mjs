@@ -24,21 +24,25 @@ for (const j of jobs) {
   console.log('ok', j.name);
 }
 
-// Image Open Graph 1200x630 composée à partir du portrait (fond + texte en SVG)
-const portrait = await sharp('src/assets/portrait-source.jpg').rotate().resize(480, 630, { fit: 'cover', position: 'attention' }).toBuffer();
+// Image Open Graph 1200x630 : la marque DAMIOSKI et le symbole NETZWERK, sans photo.
+const markSvg = fs.readFileSync('public/img/netzwerk/mark.svg', 'utf8');
+const markPaths = [...markSvg.matchAll(/<path class="cls-1" d="([^"]+)"/g)].map((m) => `<path d="${m[1]}"/>`).join('');
 const svg = `<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c7a2ff"/><stop offset=".45" stop-color="#ff5fa2"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient>
+    <linearGradient id="s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c7a2ff"/><stop offset=".5" stop-color="#ff5fa2"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient>
+    <linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#968abf"/><stop offset="1" stop-color="#f6c47a"/></linearGradient>
     <radialGradient id="g1" cx="0" cy="1" r="0.8"><stop offset="0" stop-color="#e23d9b" stop-opacity=".45"/><stop offset="1" stop-color="#e23d9b" stop-opacity="0"/></radialGradient>
     <radialGradient id="g2" cx="1" cy="1" r="0.7"><stop offset="0" stop-color="#ff8a3d" stop-opacity=".5"/><stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g3" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#b07cff" stop-opacity=".35"/><stop offset="1" stop-color="#b07cff" stop-opacity="0"/></radialGradient>
   </defs>
   <rect width="1200" height="630" fill="#160a2e"/>
   <rect width="1200" height="630" fill="url(#g1)"/>
   <rect width="1200" height="630" fill="url(#g2)"/>
-  <text x="64" y="96" font-family="monospace" font-size="26" fill="#ff8a3d">$ traceroute enzo.delhaye-wolff</text>
-  <text x="60" y="330" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="84" letter-spacing="-4" fill="url(#s)">Enzo</text>
-  <text x="60" y="420" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="84" letter-spacing="-4" fill="url(#s)">Delhaye Wolff</text>
-  <text x="64" y="560" font-family="monospace" font-size="24" fill="#b9a9d6">Administrateur systèmes et réseaux</text>
+  <circle cx="985" cy="215" r="260" fill="url(#g3)"/>
+  <g transform="translate(830 75) scale(1.03)" fill="url(#m)">${markPaths}</g>
+  <text x="64" y="96" font-family="monospace" font-size="26" fill="#ff8a3d">$ traceroute damioski.de</text>
+  <text x="56" y="500" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="164" letter-spacing="-6" fill="url(#s)">DAMIOSKI</text>
+  <text x="64" y="568" font-family="monospace" font-size="24" fill="#b9a9d6">Administrateur systèmes et réseaux  ·  NETZWERK</text>
 </svg>`;
-await sharp(Buffer.from(svg)).composite([{ input: portrait, left: 720, top: 0 }]).png().toFile('public/og-image.png');
+await sharp(Buffer.from(svg)).png().toFile('public/og-image.png');
 console.log('ok og');
