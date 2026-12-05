@@ -111,17 +111,16 @@ export function createMap(container, pos) {
   map.addControl(new NavigationControl({ showCompass: false }), 'bottom-right');
   map.addControl(new AttributionControl({ compact: true }), 'bottom-left');
 
-  // Repère central : point lumineux avec une onde (douce en mode calme).
+  // Repère central : un simple point, avec un halo qui respire lentement.
   const pin = document.createElement('span');
   pin.className = 'where__pin';
-  pin.innerHTML = '<i></i><i></i><b></b>';
+  pin.innerHTML = '<i></i>';
   const marker = new Marker({ element: pin }).setLngLat([pos.lon, pos.lat]).addTo(map);
 
   map.on('load', () => {
     map.addSource('zone', { type: 'geojson', data: disc(pos) });
-    map.addLayer({ id: 'zone-glow', type: 'line', source: 'zone', paint: { 'line-color': '#e23d9b', 'line-width': 22, 'line-blur': 18, 'line-opacity': 0.45 } });
-    map.addLayer({ id: 'zone-fill', type: 'fill', source: 'zone', paint: { 'fill-color': '#ff8a3d', 'fill-opacity': 0.12 } });
-    map.addLayer({ id: 'zone-line', type: 'line', source: 'zone', paint: { 'line-color': '#ff8a3d', 'line-width': 1.5, 'line-dasharray': [2, 2] } });
+    map.addLayer({ id: 'zone-fill', type: 'fill', source: 'zone', paint: { 'fill-color': '#ff8a3d', 'fill-opacity': 0.07 } });
+    map.addLayer({ id: 'zone-line', type: 'line', source: 'zone', paint: { 'line-color': '#ff8a3d', 'line-width': 1, 'line-opacity': 0.45 } });
     container.classList.remove('is-loading');
   });
 

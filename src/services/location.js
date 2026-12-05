@@ -84,7 +84,20 @@ function load() {
 
 export const getLocation = () => load();
 
-// Message OwnTracks : { _type: 'location', lat, lon, acc, tst, … }. Les autres types sont ignorés.
+// Abonnés au flux en direct (/api/location/stream) : prévenus à chaque nouvelle position.
+const listeners = new Set();
+export function subscribe(fn) {
+  listeners.add(fn);
+  return () => listeners.delete(fn);
+}
+
+// Vitesse fournie par le téléphone (champ « vel » d'OwnTracks, en km/h), arrondie.
+const speedOf = (msg) => {
+  const v = Number(msg.vel);
+  return Number.isFinite(v) && v >= 0 && v < 1200 ? Math.round(v) : null;
+};
+
+// Message OwnTracks : { _type: 'location', lat, lon, acc, tst, vel, … }. Les autres types sont ignorés.
 export async function recordLocation(msg) {
   if (!msg || msg._type !== 'location') return false;
   const lat = Number(msg.lat);
@@ -101,8 +114,12 @@ export async function recordLocation(msg) {
   const sameCell = prev && prev.lat === sLat && prev.lon === sLon;
   const place = zone || (sameCell && prev.place) || (await placeName(sLat, sLon)) || null;
 
-  current = { lat: sLat, lon: sLon, radius, place, at: at.toISOString() };
+  // Dans une zone privée, la vitesse n'est pas transmise.
+  current = { lat: sLat, lon: sLon, radius, place, speed: zone ? null : speedOf(msg), at: at.toISOString() };
   fs.mkdirSync(path.dirname(FILE), { recursive: true });
   fs.writeFileSync(FILE, JSON.stringify(current));
+  for (const fn of listeners) {
+    try { fn(current); } catch { /* abonné déconnecté */ }
+  }
   return true;
 }

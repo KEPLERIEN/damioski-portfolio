@@ -58,7 +58,9 @@ function availabilityApi(req, res, next) {
 // Route /api/location (section « Où suis-je ? ») : POST depuis OwnTracks (authentification
 // Basic), GET pour le site, qui ne reçoit que la position arrondie à 200 m.
 function locationApi(req, res, next) {
-  if (req.url.split('?')[0] !== '/api/location') return next()
+  const route = req.url.split('?')[0]
+  if (route === '/api/location/stream' && req.method === 'GET') return locationStream(req, res)
+  if (route !== '/api/location') return next()
   ;(async () => {
     res.setHeader('Content-Type', 'application/json')
     try {
@@ -91,6 +93,28 @@ function locationApi(req, res, next) {
       res.end(JSON.stringify({ error: 'Position indisponible.' }))
     }
   })()
+}
+
+// Flux en direct (Server-Sent Events) : la page reçoit chaque nouvelle position dès qu'elle
+// arrive. Un commentaire toutes les 25 s garde la connexion ouverte derrière Cloudflare.
+async function locationStream(req, res) {
+  const loc = await import('./src/services/location.js')
+  if (!loc.locationConfigured()) {
+    res.statusCode = 503
+    return res.end()
+  }
+  res.writeHead(200, {
+    'Content-Type': 'text/event-stream; charset=utf-8',
+    'Cache-Control': 'no-cache, no-transform',
+    Connection: 'keep-alive',
+    'X-Accel-Buffering': 'no',
+  })
+  const send = (data) => res.write(`data: ${JSON.stringify(data ? { status: 'ok', ...data } : { status: 'none' })}\n\n`)
+  res.write('retry: 5000\n\n')
+  send(loc.getLocation())
+  const unsubscribe = loc.subscribe(send)
+  const ping = setInterval(() => res.write(': ping\n\n'), 25000)
+  req.on('close', () => { clearInterval(ping); unsubscribe() })
 }
 
 // `vite preview` : sert la page pré-rendue de chaque route (dist/parcours/rttb/index.html…)
