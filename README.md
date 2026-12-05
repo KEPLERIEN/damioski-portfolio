@@ -1,147 +1,107 @@
 # DAMIOSKI Portfolio
 
-![portfolio banner](public/banner.png)
+![Aperçu du portfolio](public/og-image.png)
 
-## 🌟 Overview
+Portfolio d'**Enzo Delhaye Wolff**, administrateur systèmes et réseaux en alternance chez Winoa France, et de son homelab **DAMIOSKI NETZWERK**.
 
-Modern and interactive professional portfolio developed with the latest web technologies. This showcase website presents DAMIOSKI's skills, academic background, and professional experiences in an elegant and responsive interface.
+Site en ligne : [portfolio.damioski.de](https://portfolio.damioski.de)
 
-### ✨ Demo
+> L'ancienne version du site est conservée dans la branche [`v1`](https://github.com/KEPLERIEN/damioski-portfolio/tree/v1).
 
-Visit the live site: [portfolio.damioski.de](https://portfolio.damioski.de)
+## Le site
 
-## 🚀 Features
+- **Accueil** : hero avec le nom en très grand, présentation, compétences en cartes empilées (réseau, systèmes, services, dev), chiffres, section DAMIOSKI NETZWERK avec les logos des services du homelab, parcours complet et formulaire de contact.
+- **Études de cas** : une page par expérience (`/parcours/winoa`, `/parcours/rttb`).
+- **Ambiances** : la page passe d'une palette à l'autre au fil du scroll (nuit violette, papier, noir, NETZWERK). L'étude Winoa suit la charte graphique Winoa (couleurs, logos officiels, extrait vidéo du site du Cheylas).
+- **Animations** : sections ancrées au scroll, textes qui se révèlent, transitions entre pages.
+- **Version douce** : quand les animations sont désactivées dans le système (`prefers-reduced-motion`), les fondus et les ancrages restent, les déplacements, zooms et boucles disparaissent, et la vidéo ne démarre pas seule.
+- **Rendu statique** : chaque page est pré-générée en HTML au build, pour le référencement et un affichage rapide.
 
-- **Modern design** with fluid animations and elegant transitions
-- **Responsive interface** adapted to all devices (desktop, tablet, mobile) **(WIP)**
-- **Thematic sections** presenting different aspects of professional journey
-- **Functional contact form** with SMTP email sending
-- **Performance optimization** for fast loading times
-- **Accessibility** compliant with web standards
+## Technologies
 
-## 🛠️ Technologies
+- [React 18](https://react.dev/) + [Vite 6](https://vitejs.dev/), routeur maison (`src/router.jsx`)
+- [GSAP](https://gsap.com/) (ScrollTrigger, SplitText) et [Lenis](https://lenis.darkroom.engineering/) pour le scroll, sur une seule horloge
+- CSS natif avec design tokens (`src/styles`), mobile first
+- Pré-rendu SSR au build (`scripts/prerender.mjs`)
+- Images responsives WebP + JPEG générées avec [sharp](https://sharp.pixelplumbing.com/) (`scripts/images.mjs`)
+- Formulaire de contact : route `/api/sendMail` servie par Vite, envoi SMTP avec [Nodemailer](https://nodemailer.com/)
 
-- **Frontend**:
-  - [React.js](https://reactjs.org/) - JavaScript library for building user interfaces
-  - [Vite.js](https://vitejs.dev/) - Ultra-fast build tool with HMR (Hot Module Replacement)
-  - Plain CSS with design tokens (`src/styles`), mobile first
-  - [GSAP](https://gsap.com/) (ScrollTrigger, SplitText) + [Lenis](https://lenis.darkroom.engineering/) - animation and smooth scroll on one clock
-  - Pages are prerendered at build time (`scripts/prerender.mjs`); content lives in `src/data/site.js`
+## Installation
 
-- **Backend**:
-  - [Node.js](https://nodejs.org/) - JavaScript runtime environment
-  - [Nodemailer](https://nodemailer.com/) - Module for sending emails via SMTP
+Prérequis : [Node.js](https://nodejs.org/) 18 ou plus récent.
 
-- **Tools**:
-  - [dotenv](https://www.npmjs.com/package/dotenv) - Environment variable management
-  - [ESLint](https://eslint.org/) - JavaScript/React code linting
+```bash
+git clone https://github.com/KEPLERIEN/damioski-portfolio.git
+cd damioski-portfolio
+npm install
+```
 
-## 📋 Prerequisites
+Pour le formulaire de contact, créer un fichier `.env` à la racine (il n'est pas versionné) :
 
-- [Node.js](https://nodejs.org/) (v14.0.0 or higher)
-- [npm](https://www.npmjs.com/) (v6.0.0 or higher)
+```
+EMAIL_HOST=smtp.exemple.com
+EMAIL_PORT=465
+EMAIL_USER=adresse@exemple.com
+EMAIL_PASS=mot-de-passe-application
+```
 
-## 🔧 Installation
+## Scripts
 
-1. Clone the repository
-   ```bash
-   git clone https://github.com/InspecteurKepler/damioski-portfolio.git
-   cd damioski-portfolio
-   ```
+| Commande | Rôle |
+| --- | --- |
+| `npm run dev` | Serveur de développement sur [localhost:4545](http://localhost:4545) |
+| `npm run build` | Build client + build SSR + pré-rendu de chaque page dans `dist/` (avec `404.html`) |
+| `npm run preview` | Sert le build et l'API du formulaire de contact |
+| `npm run images` | Régénère les images responsives après le remplacement d'une photo |
+| `npm run lint` | Vérification ESLint |
 
-2. Install dependencies
-   ```bash
-   npm install
-   ```
-
-3. Create a `.env` file at the root of the project with SMTP information
-   ```
-   EMAIL_HOST=your-smtp-server.com
-   EMAIL_PORT=465
-   EMAIL_USER=your-email@example.com
-   EMAIL_PASS=your-password
-   ```
-
-4. Start the development server
-   ```bash
-   npm run dev
-   ```
-
-5. Open [http://localhost:4545](http://localhost:4545) in your browser
-
-## 🏗️ Project Structure
+## Structure
 
 ```
 damioski-portfolio/
-├── public/             # Static files (images, favicon, etc.)
-├── src/                # Source code
-│   ├── sections/       # Main portfolio components
-│   │   ├── DAMIOSKI/   # Home section
-│   │   ├── Cursus/     # Academic background section
-│   │   ├── Jobs/       # Professional experiences section
-│   │   ├── Skills/     # Skills section
-│   │   ├── Loisirs/    # Hobbies section (in development)
-│   │   ├── Contact/    # Contact form section
-│   │   └── styles/     # Shared styles between sections
-│   ├── components/     # Reusable UI components
-│   │   └── MobileWarning/  # Mobile compatibility warning
-│   ├── api/            # API endpoints (form handling)
-│   ├── services/       # Services (email, etc.)
-│   ├── assets/         # Static assets (fonts, images)
-│   ├── config/         # Configuration files
-│   ├── App.jsx         # Main component
-│   ├── App.scss        # Global styles
-│   └── main.jsx        # Application entry point
-├── .env                # Environment variables (not versioned)
-├── vite.config.js      # Vite configuration
-├── eslint.config.js    # ESLint configuration
-└── package.json        # Dependencies and scripts
+├── public/
+│   ├── fonts/            # Polices auto-hébergées
+│   ├── img/              # Images générées, logos NETZWERK et Winoa
+│   └── video/            # Extrait vidéo de l'étude Winoa (WebM + MP4 + affiche)
+├── scripts/
+│   ├── images.mjs        # Génération des images responsives
+│   └── prerender.mjs     # Pré-rendu HTML de chaque route
+├── src/
+│   ├── assets/           # Photos sources (avant génération)
+│   ├── components/       # Header, Footer, Picture, Film, Mark, visuels des compétences…
+│   ├── data/site.js      # Tout le contenu du site (textes, parcours, compétences, études de cas)
+│   ├── engine/           # Scroll, révélations, transitions de page, cycle de vie onPage()
+│   ├── motion/           # Animations : ancrages, ambiances, film, compteurs…
+│   ├── pages/            # Home, Case (études de cas), NotFound
+│   ├── services/         # Envoi des e-mails (Nodemailer)
+│   ├── styles/           # tokens.css, base.css, site.css
+│   ├── router.jsx        # Routeur client
+│   ├── routes.js         # Liste des routes (titres, descriptions)
+│   ├── entry-server.jsx  # Entrée du rendu serveur
+│   └── main.jsx          # Entrée client
+├── TODO.md               # Prochaines évolutions
+└── vite.config.js        # Config Vite + route /api/sendMail
 ```
 
-## 📦 Deployment
+Le contenu se modifie dans `src/data/site.js` : pas besoin de toucher aux composants pour changer un texte, une expérience ou une compétence.
 
-To build the application for production:
+## Déploiement
 
 ```bash
 npm run build
+npm run preview
 ```
 
-Production files will be generated in the `dist/` folder (one prerendered HTML file per page, plus `404.html`).
-`npm run preview` serves the build and the contact form API. To regenerate images after replacing a photo: `npm run images`.
+`dist/` contient une page HTML pré-rendue par route. Le formulaire de contact a besoin du serveur Vite (`npm run preview`) ou d'un équivalent qui expose `/api/sendMail`.
 
-## 📝 Email Configuration
+## Licence
 
-The contact form uses Nodemailer to send messages via SMTP. To properly configure email sending:
+Projet sous licence GNU. Voir [LICENSE](LICENSE).
 
-1. Make sure the SMTP credentials in the `.env` file are correct
-2. If using Gmail, you'll need to generate an app password
-3. For custom SMTP servers, check security settings (SSL/TLS)
+## Auteur
 
-## 📱 Responsive Design (WIP)
+**DAMIOSKI** (Enzo Delhaye Wolff)
 
-The portfolio is fully responsive with breakpoints for:
-- Large screens (1200px+)
-- Laptops and small screens (992px-1199px)
-- Tablets (768px-991px)
-- Smartphones (576px-767px)
-- Small smartphones (575px and below)
-
-## 🤝 Contributions
-
-Contributions are welcome! Feel free to open an issue or submit a pull request.
-
-## 📄 License
-
-This project is licensed under the GNU License. See the [LICENSE](LICENSE) file for details.
-
-## 👨‍💻 Author
-
-**DAMIOSKI** (Enzo DELHAYE WOLFF)
-
-- [GitHub](https://github.com/InspecteurKepler)
+- [GitHub](https://github.com/KEPLERIEN)
 - [LinkedIn](https://www.linkedin.com/in/enzo-delhaye-wolff/)
-- [Twitter](https://x.com/DAMIOSKI/)
-
----
-
-✨ Made with ❤️ and React.js ✨
+- [X](https://x.com/DAMIOSKI/)
