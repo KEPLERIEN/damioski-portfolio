@@ -32,7 +32,7 @@ export const hops = [
   {
     id: 'jean-monnet',
     kind: 'École',
-    title: 'Bac STI2D',
+    title: 'Bac STI2D option SIN',
     detail: 'Spécialité systèmes informatiques et numériques',
     where: 'Lycée Jean Monnet',
     city: 'Annemasse (74)',
@@ -41,7 +41,7 @@ export const hops = [
   {
     id: 'charles-poncet',
     kind: 'École',
-    title: 'BTS Systèmes numériques',
+    title: 'BTS Systèmes Numériques Informatique et Réseaux',
     detail: 'Option informatique et réseaux',
     where: 'Lycée des métiers Charles Poncet',
     city: 'Cluses (74)',
