@@ -3,10 +3,14 @@ import { Link, useRouter } from '../router';
 import Roll from './Roll';
 import Mark from './Mark';
 
+// Dans l'ordre de la page d'accueil.
 const nav = [
-  { href: '/#parcours', label: 'Parcours', match: (p) => p.startsWith('/parcours') },
+  { href: '/#profil', label: 'Profil' },
   { href: '/#competences', label: 'Compétences' },
-  { href: '/#netzwerk', label: 'Netzwerk' },
+  { href: '/#netzwerk', label: 'Netzwerk', brand: 'netz' },
+  { href: '/#parcours', label: 'Parcours', match: (p) => p.startsWith('/parcours') },
+  { href: '/#disponibilites', label: 'Agenda' },
+  { href: '/#position', label: 'Position' },
   { href: '#contact', label: 'Contact' },
 ];
 
@@ -46,12 +50,13 @@ export default function Header() {
             <li key={n.href} style={{ '--i': i }}>
               <Link
                 href={n.href}
-                className="frame__link"
+                className={`frame__link${n.brand ? ` frame__link--${n.brand}` : ''}`}
                 aria-current={n.match?.(path) ? 'page' : undefined}
                 onClick={() => setOpen(false)}
               >
                 <span className="frame__n mono" aria-hidden="true">0{i + 1}</span>
-                <Roll>{n.label}</Roll>
+                {n.brand === 'netz' && <Mark id="mark-nav" className="frame__netz-mark" />}
+                <Roll>{n.brand === 'netz' ? 'NETZWERK' : n.label}</Roll>
               </Link>
             </li>
           ))}

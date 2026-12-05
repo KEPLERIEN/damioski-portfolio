@@ -146,6 +146,12 @@ html.frame-away .frame:not(.is-open) { translate: 0 -105%; }
   letter-spacing: -0.045em; line-height: 1;
 }
 .frame__n { font-size: 0.75rem; color: var(--p-muted); letter-spacing: 0; }
+/* Lien NETZWERK habillé comme la marque : symbole dégradé et lettres en dégradé lavande → ambre */
+.frame__link--netz { align-items: center; font-weight: 300; letter-spacing: 0.12em; }
+.frame__netz-mark { flex: none; width: 0.8em; height: auto; transition: rotate 0.8s var(--ease-out); }
+.frame__link--netz .roll > span { background: var(--netz); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: 0.1em; }
+@media (hover: hover) { .frame__link--netz:hover .frame__netz-mark { rotate: 120deg; } }
+html.calm .frame__netz-mark { transition: none; }
 html:not(.js) .frame { height: auto; flex-wrap: wrap; }
 html:not(.js) .frame__burger { display: none; }
 html:not(.js) .frame__navwrap { position: static; visibility: visible; opacity: 1; padding: 0 0 0.5rem; background: none; width: 100%; }
@@ -528,17 +534,6 @@ html.moods .contact[data-mood] {
    Tablette ≥ 768
    ================================================================ */
 @media (min-width: 768px) {
-  .frame__burger { display: none; }
-  .frame__navwrap { position: static; z-index: auto; padding: 0; background: none; visibility: visible; opacity: 1; transition: none; }
-  .frame__nav { display: flex; gap: clamp(1rem, 0.5rem + 2vw, 2.5rem); }
-  .frame__link {
-    font-size: var(--t-s); font-weight: 600; text-transform: none; letter-spacing: 0; padding: 0.75rem 0;
-    background: linear-gradient(var(--p-accent) 0 0) left calc(100% - 0.55rem) / 0% 2px no-repeat;
-    transition: background-size 0.45s var(--ease-out);
-  }
-  .frame__link[aria-current='page'] { background-size: 100% 2px; }
-  .frame__n { display: none; }
-
   .hero__name { font-size: clamp(6rem, 1rem + 12vw, 13rem); }
   .soft__list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); }
   .services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -555,6 +550,22 @@ html.moods .contact[data-mood] {
    Desktop ≥ 1024 : grille 12 colonnes
    ================================================================ */
 @media (min-width: 1024px) {
+  /* Menu complet dans la barre (sept liens : il faut la largeur du desktop) */
+  .frame__burger { display: none; }
+  .frame__navwrap { position: static; z-index: auto; padding: 0; background: none; visibility: visible; opacity: 1; transition: none; }
+  .frame__nav { display: flex; align-items: center; gap: clamp(1rem, -0.5rem + 2vw, 2.25rem); }
+  .frame__link {
+    font-size: var(--t-s); font-weight: 600; text-transform: none; letter-spacing: 0; padding: 0.75rem 0;
+    background: linear-gradient(var(--p-accent) 0 0) left calc(100% - 0.55rem) / 0% 2px no-repeat;
+    transition: background-size 0.45s var(--ease-out);
+  }
+  .frame__link[aria-current='page'] { background-size: 100% 2px; }
+  @media (hover: hover) { .frame__link:hover { background-size: 100% 2px; } }
+  .frame__n { display: none; }
+  /* NETZWERK : la signature du homelab, en petit (symbole + lettres espacées, dégradé lavande → ambre) */
+  .frame__link--netz { align-self: center; gap: 0.45rem; font-weight: 400; font-size: 0.75rem; letter-spacing: 0.32em; text-transform: uppercase; background-image: var(--netz); }
+  .frame__link--netz .frame__netz-mark { width: 1.1rem; }
+
   .hero {
     grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter);
     grid-template-rows: auto 1fr auto;
