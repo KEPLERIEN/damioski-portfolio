@@ -1,0 +1,44 @@
+// Génère les images responsives (WebP + JPEG de secours) dans public/img.
+// Usage : node scripts/images.mjs   (à relancer après avoir remplacé une photo source)
+import sharp from 'sharp';
+import fs from 'node:fs';
+
+const out = 'public/img';
+fs.mkdirSync(out, { recursive: true });
+
+const jobs = [
+  // portrait recadré en 4:5, centré sur le visage
+  { src: 'src/assets/portrait-source.jpg', name: 'portrait', widths: [480, 800, 1200], ratio: 4 / 5, position: 'attention' },
+  { src: 'src/assets/rttb.jpg', name: 'rttb', widths: [640, 1100, 1600], ratio: 3 / 2, position: 'centre' },
+  // vue aérienne de l'usine du Cheylas (dossier « Winoa Ressources »)
+  { src: 'src/assets/winoa-usine.jpg', name: 'winoa', widths: [640, 1100, 1600], ratio: 8 / 3, position: 'centre' },
+];
+
+for (const j of jobs) {
+  for (const w of j.widths) {
+    const h = Math.round(w / j.ratio);
+    const base = sharp(j.src).rotate().resize(w, h, { fit: 'cover', position: j.position });
+    await base.clone().webp({ quality: 74 }).toFile(`${out}/${j.name}-${w}.webp`);
+    await base.clone().jpeg({ quality: 76, mozjpeg: true }).toFile(`${out}/${j.name}-${w}.jpg`);
+  }
+  console.log('ok', j.name);
+}
+
+// Image Open Graph 1200x630 composée à partir du portrait (fond + texte en SVG)
+const portrait = await sharp('src/assets/portrait-source.jpg').rotate().resize(480, 630, { fit: 'cover', position: 'attention' }).toBuffer();
+const svg = `<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c7a2ff"/><stop offset=".45" stop-color="#ff5fa2"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient>
+    <radialGradient id="g1" cx="0" cy="1" r="0.8"><stop offset="0" stop-color="#e23d9b" stop-opacity=".45"/><stop offset="1" stop-color="#e23d9b" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g2" cx="1" cy="1" r="0.7"><stop offset="0" stop-color="#ff8a3d" stop-opacity=".5"/><stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#160a2e"/>
+  <rect width="1200" height="630" fill="url(#g1)"/>
+  <rect width="1200" height="630" fill="url(#g2)"/>
+  <text x="64" y="96" font-family="monospace" font-size="26" fill="#ff8a3d">$ traceroute enzo.delhaye-wolff</text>
+  <text x="60" y="330" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="84" letter-spacing="-4" fill="url(#s)">Enzo</text>
+  <text x="60" y="420" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="84" letter-spacing="-4" fill="url(#s)">Delhaye Wolff</text>
+  <text x="64" y="560" font-family="monospace" font-size="24" fill="#b9a9d6">Administrateur systèmes et réseaux</text>
+</svg>`;
+await sharp(Buffer.from(svg)).composite([{ input: portrait, left: 720, top: 0 }]).png().toFile('public/og-image.png');
+console.log('ok og');

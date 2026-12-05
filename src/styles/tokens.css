@@ -1,0 +1,80 @@
+/* Jetons du système (voir DESIGN.md). Nuit violette, papier, noir éditorial ; le dégradé NETZWERK fait le lien. */
+@font-face {
+  font-family: 'Geist';
+  src: url('/fonts/geist-var.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('/fonts/geist-mono-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('/fonts/geist-mono-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+
+:root {
+  --c-bg: #160a2e;
+  --c-bg-deep: #0e0620;
+  --c-fg: #f7f1ff;
+  --c-muted: #b9a9d6;
+  --c-line: rgb(247 241 255 / 0.14);
+  --c-accent: #ff8a3d;
+  --c-violet: #9b5cff;
+  --c-pink: #e23d9b;
+  --c-gold: #ffc36b;
+  --c-curtain: #0e0620;
+  --c-accent-on-dark: #ff8a3d;
+
+  /* Le coucher de soleil (GTA VI) : violet → rose → orange → or */
+  --sunset: linear-gradient(100deg, #9b5cff 0%, #e23d9b 42%, #ff8a3d 78%, #ffc36b 100%);
+  --sunset-v: linear-gradient(180deg, #c7a2ff 0%, #ff5fa2 40%, #ff8a3d 72%, #ffc36b 100%);
+  --sunset-cta: linear-gradient(100deg, #ff4d8d 0%, #ff8a3d 100%);
+  /* La marque DAMIOSKI NETZWERK : lavande → ambre */
+  --netz: linear-gradient(100deg, #968abf 0%, #f6c47a 100%);
+  --c-lavender: #968abf;
+  --c-amber: #f6c47a;
+
+  /* Couleurs de page courantes : animées entre les ambiances au fil du scroll (src/motion/moods.js). */
+  --p-bg: #160a2e;
+  --p-fg: #f7f1ff;
+  --p-muted: #b9a9d6;
+  --p-dim: #8d7bb0;
+  --p-line: rgb(247 241 255 / 0.14);
+  --p-accent: #ff8a3d;
+  --p-card: #21123f;
+
+  --f-display: 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --f-body: 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --f-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* Échelle fluide (base 390 px → 1440 px) */
+  --t-mega: clamp(4.25rem, 0.6rem + 17.2vw, 13.5rem);
+  --t-xl: clamp(2.6rem, 1.2rem + 6.2vw, 7.5rem);
+  --t-l: clamp(1.5rem, 1.1rem + 1.9vw, 2.75rem);
+  --t-m: clamp(1.1875rem, 1.05rem + 0.55vw, 1.5rem);
+  --t-body: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --t-s: 0.875rem;
+  --t-xs: 0.8125rem;
+
+  --u: clamp(0.5rem, 0.4rem + 0.5vw, 1rem);
+  --gutter: clamp(1.25rem, 0.8rem + 1.8vw, 2.5rem);
+  --header-h: 3.75rem;
+  --rail: 2.25rem;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.215, 0.61, 0.355, 1);
+
+  --z-content: 1;
+  --z-header: 50;
+  --z-curtain: 90;
+}
+@media (min-width: 1024px) {
+  :root { --rail: 4.5rem; --header-h: 4.5rem; }
+}

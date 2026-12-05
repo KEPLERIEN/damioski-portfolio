@@ -38,7 +38,13 @@ const transporter = nodemailer.createTransport({
  * @param {string} message - Contenu du message
  * @returns {Promise} - Promesse avec le résultat de l'envoi
  */
-export const sendEmail = async (name, email, message) => {
+const escapeHtml = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+export const sendEmail = async (rawName, rawEmail, rawMessage) => {
+  // Champs du formulaire : longueur bornée, pas de retour à la ligne dans les en-têtes.
+  const name = String(rawName).replace(/[\r\n"<>]/g, ' ').slice(0, 120);
+  const email = String(rawEmail).replace(/[\r\n]/g, '').slice(0, 200);
+  const message = String(rawMessage).slice(0, 5000);
   try {
     console.log('Tentative d\'envoi d\'email avec la configuration:', {
       host: EMAIL_HOST,
@@ -54,10 +60,10 @@ export const sendEmail = async (name, email, message) => {
       subject: `Nouveau message du portfolio - ${name}`,
       html: `
         <h2>Nouveau message de contact</h2>
-        <p><strong>Nom:</strong> ${name}</p>
-        <p><strong>Email:</strong> ${email}</p>
+        <p><strong>Nom:</strong> ${escapeHtml(name)}</p>
+        <p><strong>Email:</strong> ${escapeHtml(email)}</p>
         <h3>Message:</h3>
-        <p>${message.replace(/\n/g, '<br>')}</p>
+        <p>${escapeHtml(message).replace(/\n/g, '<br>')}</p>
       `,
       text: `Nouveau message de contact\n\nNom: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
     };

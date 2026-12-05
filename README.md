@@ -24,8 +24,9 @@ Visit the live site: [portfolio.damioski.de](https://portfolio.damioski.de)
 - **Frontend**:
   - [React.js](https://reactjs.org/) - JavaScript library for building user interfaces
   - [Vite.js](https://vitejs.dev/) - Ultra-fast build tool with HMR (Hot Module Replacement)
-  - [SCSS](https://sass-lang.com/) - CSS preprocessor for advanced styling
-  - [Framer Motion](https://www.framer.com/motion/) - Animation library for React
+  - Plain CSS with design tokens (`src/styles`), mobile first
+  - [GSAP](https://gsap.com/) (ScrollTrigger, SplitText) + [Lenis](https://lenis.darkroom.engineering/) - animation and smooth scroll on one clock
+  - Pages are prerendered at build time (`scripts/prerender.mjs`); content lives in `src/data/site.js`
 
 - **Backend**:
   - [Node.js](https://nodejs.org/) - JavaScript runtime environment
@@ -105,7 +106,8 @@ To build the application for production:
 npm run build
 ```
 
-Production files will be generated in the `dist/` folder.
+Production files will be generated in the `dist/` folder (one prerendered HTML file per page, plus `404.html`).
+`npm run preview` serves the build and the contact form API. To regenerate images after replacing a photo: `npm run images`.
 
 ## 📝 Email Configuration
 

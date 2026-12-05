@@ -2,60 +2,66 @@
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
-    <!-- Titre et description de base -->
-    <title>DAMIOSKI / EDW | Portfolio</title>
-    <meta name="description" content="Portfolio professionnel de DAMIOSKI - Développeur web / Technicien réseaux informatiques" />
-    <meta name="author" content="Enzo DELHAYE WOLFF" />
-    <meta name="keywords" content="portfolio, développeur web, design, programmation, DAMIOSKI, Enzo DELHAYE WOLFF, web development" />
-    
-    <!-- Thème et couleurs -->
-    <meta name="theme-color" content="#9163CB" />
-    <meta name="msapplication-navbutton-color" content="#9163CB" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="#9163CB" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    
-    <!-- Balises Open Graph pour Facebook, Discord, etc. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script>
+      document.documentElement.classList.add('js', 'motion');
+    </script>
+    <title>Enzo Delhaye Wolff, administrateur systèmes et réseaux</title>
+    <meta name="description" content="Enzo Delhaye Wolff (DAMIOSKI), administrateur systèmes et réseaux en alternance chez Winoa France et étudiant en Bachelor ASRBD à l'EPSI Grenoble." />
+    <meta name="author" content="Enzo Delhaye Wolff" />
+    <link rel="canonical" href="https://portfolio.damioski.de/" />
+    <meta name="robots" content="index, follow" />
+
+    <meta name="theme-color" content="#160A2E" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://portfolio.damioski.de/" />
-    <meta property="og:title" content="DAMIOSKI / EDW | Portfolio" />
-    <meta property="og:description" content="Voici mon portfolio professionnel, vous trouverez mes réalisations professionnelles et mes compétences. Un portfolio moderne et interactif présentant mes compétences et projets." />
-    <meta property="og:image" content="https://portfolio.damioski.de/og-image.png" />
-    <meta property="og:image:alt" content="Aperçu du portfolio" />
-    <meta property="og:site_name" content="DAMIOSKI / EDW | Portfolio" />
     <meta property="og:locale" content="fr_FR" />
-    
-    <!-- Twitter Card -->
+    <meta property="og:site_name" content="Enzo Delhaye Wolff" />
+    <meta property="og:url" content="https://portfolio.damioski.de/" />
+    <meta property="og:title" content="Enzo Delhaye Wolff, administrateur systèmes et réseaux" />
+    <meta property="og:description" content="Le parcours d'Enzo Delhaye Wolff lu comme un traceroute : du bac STI2D à l'alternance chez Winoa France." />
+    <meta property="og:image" content="https://portfolio.damioski.de/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Enzo Delhaye Wolff, administrateur systèmes et réseaux, avec son portrait" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@DAMIOSKI" />
-    <meta name="twitter:creator" content="@DAMIOSKI" />
-    <meta name="twitter:title" content="DAMIOSKI / EDW | Portfolio" />
-    <meta name="twitter:description" content="Voici mon portfolio professionnel, vous trouverez mes réalisations professionnelles et mes compétences. Un portfolio moderne et interactif présentant mes compétences et projets." />
-    <meta name="twitter:image" content="https://portfolio.damioski.de/twitter-card.png" />
-    <meta name="twitter:image:alt" content="Aperçu du portfolio" />
-    
-    <!-- Canonical URL -->
-    <link rel="canonical" href="https://portfolio.damioski.de/" />
-    
-    <!-- PWA Manifest -->
-    <link rel="manifest" href="/manifest.json" />
-    
-    <!-- Polices et préconnexions -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    
-    <!-- Favicon supplémentaires -->
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    
-    <!-- Meta pour les moteurs de recherche -->
-    <meta name="robots" content="index, follow" />
+    <meta name="twitter:title" content="Enzo Delhaye Wolff, administrateur systèmes et réseaux" />
+    <meta name="twitter:description" content="Le parcours d'Enzo Delhaye Wolff lu comme un traceroute : du bac STI2D à l'alternance chez Winoa France." />
+    <meta name="twitter:image" content="https://portfolio.damioski.de/og-image.png" />
+
+    <link rel="preload" href="/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/geist-mono-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Enzo Delhaye Wolff",
+        "alternateName": "DAMIOSKI",
+        "jobTitle": "Administrateur systèmes et réseaux",
+        "url": "https://portfolio.damioski.de/",
+        "email": "mailto:admin@damioski.de",
+        "image": "https://portfolio.damioski.de/img/portrait-800.jpg",
+        "worksFor": { "@type": "Organization", "name": "Winoa France" },
+        "alumniOf": [
+          { "@type": "EducationalOrganization", "name": "Lycée des métiers Charles Poncet" },
+          { "@type": "EducationalOrganization", "name": "Lycée Jean Monnet" }
+        ],
+        "sameAs": [
+          "https://github.com/InspecteurKepler/",
+          "https://www.linkedin.com/in/enzo-delhaye-wolff/",
+          "https://x.com/DAMIOSKI/"
+        ]
+      }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--app--></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

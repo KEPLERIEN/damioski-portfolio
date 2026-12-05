@@ -1,0 +1,62 @@
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+html {
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+  background: var(--p-bg);
+  color: var(--p-fg);
+}
+body {
+  min-height: 100dvh;
+  font-family: var(--f-body);
+  font-size: var(--t-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-kerning: normal;
+  overflow-x: clip;
+}
+img, picture, svg { display: block; max-width: 100%; }
+img { height: auto; }
+input, button, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+ol, ul { list-style: none; }
+h1, h2, h3 { font-weight: inherit; font-size: inherit; text-wrap: balance; }
+p { text-wrap: pretty; }
+::selection { background: var(--c-accent); color: var(--c-bg); }
+
+:focus-visible { outline: 2px solid var(--accent, var(--p-accent)); outline-offset: 3px; }
+#main:focus { outline: none; }
+.skip-link {
+  position: fixed; left: var(--gutter); top: 0.75rem; z-index: calc(var(--z-curtain) + 1);
+  padding: 0.6em 1em; background: var(--c-accent); color: var(--c-bg); font-size: var(--t-s);
+  transform: translateY(-200%);
+}
+.skip-link:focus-visible { transform: none; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+
+#main { position: relative; z-index: var(--z-content); }
+
+.motion [data-split], .motion [data-reveal] { visibility: hidden; }
+/* Le masque de chaque ligne laisse de la place aux accents (É) et aux jambages (g, y). */
+.split-line-mask { padding: 0.16em 0 0.12em; margin: -0.16em 0 -0.12em; }
+
+#curtain { position: fixed; inset: 0; z-index: var(--z-curtain); pointer-events: none; visibility: hidden; overflow: hidden; }
+.curtain__panel {
+  position: absolute; inset: 0; background: var(--c-curtain); color: var(--c-fg);
+  display: grid; place-items: end start; padding: var(--gutter);
+}
+.curtain__label { font-size: var(--t-s); opacity: 0; }
+.curtain__label::before { content: '→ '; color: var(--c-accent); }
+.curtain__panel::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--sunset); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
