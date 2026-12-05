@@ -14,3 +14,6 @@
 - [ ] Choisir les agendas à ignorer si besoin (`CALDAV_EXCLUDE`), par exemple « Rendez-vous autres que moi ».
 - [x] **Logo RTTB** : logo officiel en tête de l'étude (version éclaircie sur fond sombre), en signature (version d'origine) et sur la carte de l'accueil.
 - [x] **Photo RTTB** : vue aérienne des bureaux de Danjoutin, en 16:9.
+- [x] **Section « Où suis-je ? »** : position OwnTracks reçue sur `/api/location`, arrondie à 200 m côté serveur, carte MapLibre recolorée, nom de la commune.
+- [ ] Configurer OwnTracks sur le téléphone et ajouter `LOCATION_USER` / `LOCATION_PASS` dans le `.env` du serveur.
+- [ ] Facultatif : zones privées (`LOCATION_PRIVATE`).

@@ -1,6 +1,7 @@
 import { Link } from '../router';
 import { site, hops, sideJobs, soft, skills, netzwerk, numbers, tools, cases } from '../data/site';
 import Availability from '../components/Availability';
+import WhereAmI from '../components/WhereAmI';
 import Picture from '../components/Picture';
 import Mark from '../components/Mark';
 import SkillVisual from '../components/SkillVisual';
@@ -302,6 +303,9 @@ export default function Home() {
 
       {/* DISPONIBILITÉS : les créneaux libres, lus dans le calendrier Nextcloud (CalDAV) */}
       <Availability />
+
+      {/* POSITION : dernière position du téléphone (OwnTracks), arrondie à 200 m côté serveur */}
+      <WhereAmI />
     </>
   );
 }

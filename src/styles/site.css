@@ -866,3 +866,78 @@ html.calm .avail__days.is-placeholder .avail__bar { animation: none; }
   .avail__scale { display: block; position: absolute; left: 0; top: 5.25rem; height: 16rem; width: 2.5rem; font-size: 0.6875rem; color: var(--dim); }
   .avail__scale span { position: absolute; left: 0; translate: 0 -50%; }
 }
+
+/* ---------- Où suis-je ? ---------- */
+
+.where { padding: 0 0 clamp(5rem, 3rem + 6vw, 9rem); }
+.where__lead { margin-top: 1.5rem; color: var(--muted); max-width: 56ch; }
+.where__board { margin: 0 var(--gutter); display: grid; gap: 1.25rem; }
+.where__map {
+  position: relative; overflow: hidden; isolation: isolate;
+  height: clamp(20rem, 52vh, 34rem);
+  border-radius: 0.6rem; border: 1px solid rgb(176 124 255 / 0.28);
+  background:
+    radial-gradient(60% 70% at 50% 50%, rgb(226 61 155 / 0.16), transparent 70%),
+    repeating-linear-gradient(0deg, rgb(176 124 255 / 0.06) 0 1px, transparent 1px 3rem),
+    repeating-linear-gradient(90deg, rgb(176 124 255 / 0.06) 0 1px, transparent 1px 3rem),
+    #0e0620;
+  box-shadow: 0 2rem 4rem -2rem rgb(0 0 0 / 0.6);
+}
+/* Vignette violette par-dessus la carte, sans gêner les clics */
+.where__map::after {
+  content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  box-shadow: inset 0 0 6rem 1rem #0e0620;
+  border-radius: inherit;
+}
+.where__map .maplibregl-canvas { transition: opacity 0.8s ease; }
+.where__map.is-loading .maplibregl-canvas { opacity: 0; }
+.where__empty {
+  position: absolute; inset: 0; display: grid; place-items: center; padding: 2rem;
+  text-align: center; color: var(--muted);
+}
+.where__empty .mono { font-size: 0.8125rem; letter-spacing: 0.04em; animation: where-blink 1.6s ease-in-out infinite; }
+@keyframes where-blink { 50% { opacity: 0.35; } }
+
+/* Repère : cœur dégradé et deux ondes */
+.where__pin { position: relative; width: 1.25rem; height: 1.25rem; pointer-events: none; }
+.where__pin b {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: var(--sunset); box-shadow: 0 0 0 3px #0e0620, 0 0 1.5rem 0.25rem rgb(255 138 61 / 0.7);
+}
+.where__pin i {
+  position: absolute; inset: -0.4rem; border-radius: 50%;
+  border: 1.5px solid rgb(255 138 61 / 0.8);
+  animation: where-wave 2.8s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+}
+.where__pin i + i { animation-delay: 1.4s; }
+@keyframes where-wave { from { transform: scale(0.6); opacity: 1; } to { transform: scale(3.2); opacity: 0; } }
+
+/* Contrôles MapLibre aux couleurs du site */
+.where__map .maplibregl-ctrl-group { background: rgb(22 10 46 / 0.85); border: 1px solid rgb(176 124 255 / 0.3); box-shadow: none; backdrop-filter: blur(8px); }
+.where__map .maplibregl-ctrl-group button + button { border-top-color: rgb(176 124 255 / 0.25); }
+.where__map .maplibregl-ctrl-group button .maplibregl-ctrl-icon { filter: invert(1) sepia(0.4) hue-rotate(220deg); }
+.where__map .maplibregl-ctrl-group button:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
+.where__map .maplibregl-ctrl.maplibregl-ctrl-attrib,
+.where__map .maplibregl-ctrl-attrib.maplibregl-compact-show { background: rgb(22 10 46 / 0.85); color: var(--muted); font-size: 0.6875rem; border: 1px solid rgb(176 124 255 / 0.3); }
+.where__map .maplibregl-ctrl-attrib a { color: var(--muted); }
+.where__map .maplibregl-ctrl-attrib-button { filter: invert(1); background-color: transparent; }
+.where__map .maplibregl-ctrl-bottom-left, .where__map .maplibregl-ctrl-bottom-right { z-index: 3; }
+.where__map .maplibregl-cooperative-gesture-screen { background: rgb(14 6 32 / 0.7); font-family: var(--f-mono, monospace); font-size: 0.875rem; z-index: 4; }
+
+.where__info { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.5rem; margin: 0; }
+.where__info div:first-child { grid-column: 1 / -1; }
+.where__info dt { font-size: 0.6875rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.where__info dd { margin: 0.35rem 0 0; font-size: var(--t-m, 1.25rem); font-weight: 700; letter-spacing: -0.02em; }
+.where__info div:first-child dd { background: var(--sunset); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.where__stale { display: block; margin-top: 0.25rem; font-size: 0.6875rem; font-weight: 400; color: var(--dim); letter-spacing: 0.04em; }
+
+/* Version douce : l'onde respire au lieu de s'étendre */
+html.calm .where__pin i { animation: where-breathe 3.2s ease-in-out infinite; }
+html.calm .where__pin i + i { display: none; }
+@keyframes where-breathe { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.9; } }
+
+@media (min-width: 1024px) {
+  .head .where__lead { grid-column: 3 / 11; }
+  .where__board { padding-left: 3rem; grid-template-columns: minmax(0, 1fr) 16rem; align-items: end; gap: 2.5rem; }
+  .where__info { grid-template-columns: 1fr; gap: 1.75rem; padding-bottom: 0.5rem; }
+}

@@ -27,3 +27,6 @@ dist-ssr
 .env.local
 # Captures de QA
 .shots
+
+# Dernière position arrondie (section « Où suis-je ? »)
+data

@@ -55,6 +55,44 @@ function availabilityApi(req, res, next) {
   })()
 }
 
+// Route /api/location (section « Où suis-je ? ») : POST depuis OwnTracks (authentification
+// Basic), GET pour le site, qui ne reçoit que la position arrondie à 200 m.
+function locationApi(req, res, next) {
+  if (req.url.split('?')[0] !== '/api/location') return next()
+  ;(async () => {
+    res.setHeader('Content-Type', 'application/json')
+    try {
+      const loc = await import('./src/services/location.js')
+      if (!loc.locationConfigured()) {
+        res.statusCode = 503
+        return res.end(JSON.stringify({ error: 'Position non configurée.' }))
+      }
+      if (req.method === 'POST') {
+        if (!loc.authorized(req.headers.authorization)) {
+          res.statusCode = 401
+          res.setHeader('WWW-Authenticate', 'Basic realm="location"')
+          return res.end('[]')
+        }
+        let body = ''
+        for await (const chunk of req) {
+          body += chunk
+          if (body.length > 20000) break
+        }
+        await loc.recordLocation(JSON.parse(body || '{}'))
+        return res.end('[]') // OwnTracks attend un tableau JSON
+      }
+      if (req.method !== 'GET') return next()
+      const data = loc.getLocation()
+      res.setHeader('Cache-Control', 'no-store')
+      res.end(JSON.stringify(data ? { status: 'ok', ...data } : { status: 'none' }))
+    } catch (error) {
+      console.error('Erreur /api/location :', error.message)
+      res.statusCode = 500
+      res.end(JSON.stringify({ error: 'Position indisponible.' }))
+    }
+  })()
+}
+
 // `vite preview` : sert la page pré-rendue de chaque route (dist/parcours/rttb/index.html…)
 // au lieu de l'accueil, et 404.html (statut 404) pour une adresse inconnue.
 function prerendered(req, res, next) {
@@ -87,8 +125,8 @@ export default defineConfig({
     react(),
     {
       name: 'api-middleware',
-      configureServer(server) { server.middlewares.use(mailApi); server.middlewares.use(availabilityApi) },
-      configurePreviewServer(server) { server.middlewares.use(mailApi); server.middlewares.use(availabilityApi); server.middlewares.use(prerendered) },
+      configureServer(server) { server.middlewares.use(mailApi); server.middlewares.use(availabilityApi); server.middlewares.use(locationApi) },
+      configurePreviewServer(server) { server.middlewares.use(mailApi); server.middlewares.use(availabilityApi); server.middlewares.use(locationApi); server.middlewares.use(prerendered) },
     },
   ],
 })
