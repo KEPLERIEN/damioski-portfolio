@@ -3,7 +3,7 @@ import { cases, hops } from '../data/site';
 import Picture from '../components/Picture';
 import Film from '../components/Film';
 import { WinoaLogo, WinoaDots } from '../components/WinoaBrand';
-import { RttbStripe } from '../components/RttbBrand';
+import { RttbStripe, RttbLogo } from '../components/RttbBrand';
 
 // Ambiances de la page : celles du site, ou celles de la marque de l'entreprise (charte Winoa).
 const MOODS = {
@@ -29,8 +29,7 @@ export default function Case({ slug }) {
         )}
         {rttb && (
           <div className="case__brand case__brand--rttb" data-reveal="fade" data-intro>
-            <RttbStripe className="case__stripe" />
-            <p className="case__regie">Régie des Transports<br />du Territoire de Belfort</p>
+            <RttbLogo className="case__rttb-logo" eager />
           </div>
         )}
         {/* La route en miniature : où se situe ce saut dans le parcours */}
@@ -83,8 +82,8 @@ export default function Case({ slug }) {
         )}
         {rttb && (
           <p className="case__signoff case__signoff--rttb" data-reveal="up">
-            <RttbStripe className="case__signoff-stripe" />
-            <span className="mono">Régie des Transports du Territoire de Belfort, réseau Optymo</span>
+            <RttbLogo tone="dark" className="case__signoff-logo case__signoff-logo--rttb" />
+            <span className="mono">Réseau Optymo, Territoire de Belfort</span>
           </p>
         )}
       </div>

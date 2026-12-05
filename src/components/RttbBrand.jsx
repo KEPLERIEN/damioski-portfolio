@@ -18,3 +18,19 @@ export function RttbStripe({ className = '' }) {
     </span>
   );
 }
+
+// Logo officiel de la RTTB (fourni par Enzo). « light » : textes éclaircis pour les fonds
+// sombres ; « dark » : le fichier d'origine, pour les fonds clairs.
+export function RttbLogo({ tone = 'light', className = '', eager = false }) {
+  return (
+    <img
+      className={className}
+      src={`/img/rttb/${tone === 'light' ? 'rttb-light' : 'rttb'}.svg`}
+      width="253"
+      height="107"
+      alt="RTTB, Régie des Transports du Territoire de Belfort"
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+    />
+  );
+}

@@ -725,18 +725,19 @@ html.moods .contact[data-mood] {
   mask-image: linear-gradient(180deg, #000 60%, transparent);
 }
 .case__brand--rttb { flex-direction: column; align-items: flex-start; gap: 0.9rem; }
-.case__stripe { width: clamp(11rem, 8rem + 12vw, 20rem); border-radius: 0.2rem; overflow: clip; }
-.case__regie { font-weight: 800; font-size: var(--t-s); line-height: 1.15; text-transform: uppercase; letter-spacing: 0.02em; }
+.case__rttb-logo { width: clamp(10rem, 7rem + 12vw, 17rem); height: auto; }
 .case__line { height: 0.5rem; }
 .case--rttb .case__org { color: var(--accent); }
 .case--rttb .case__title { font-weight: 900; letter-spacing: -0.045em; }
 .case--rttb .mini-route .is-here .mini-route__dot { box-shadow: 0 0 0 4px rgb(255 92 116 / 0.25); }
 .case--rttb .case__list li::before { background: #a10025; }
 .case__signoff--rttb { display: grid; gap: 1rem; justify-items: start; color: var(--muted); font-size: 0.8125rem; }
-.case__signoff-stripe { width: clamp(9rem, 7rem + 6vw, 14rem); height: 0.5rem; border-radius: 0.15rem; overflow: clip; }
+.case__signoff-logo--rttb { width: clamp(8rem, 6rem + 6vw, 12rem); }
 
 /* Accueil : la carte RTTB porte le bandeau, la ligne de la route un numéro rouge. */
 .work__media .work__stripe { position: absolute; inset: auto 0 0 0; height: 0.6rem; }
+.work__brand--rttb { background: linear-gradient(180deg, rgb(29 29 27 / 0), rgb(29 29 27 / 0.85)); padding-bottom: 1.6rem; }
+.work__media .work__logo--rttb { width: clamp(7rem, 5rem + 6vw, 10rem); }
 .work--rttb .work__cta, .work--rttb .work__tags { color: #a10025; }
 .work--rttb .work__media { outline: 2px solid transparent; transition: outline-color 0.4s; }
 @media (hover: hover) { .work--rttb .work__link:hover .work__media { outline-color: #a10025; } }

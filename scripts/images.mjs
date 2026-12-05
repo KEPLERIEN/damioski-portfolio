@@ -9,7 +9,8 @@ fs.mkdirSync(out, { recursive: true });
 const jobs = [
   // portrait recadré en 4:5, centré sur le visage
   { src: 'src/assets/portrait-source.jpg', name: 'portrait', widths: [480, 800, 1200], ratio: 4 / 5, position: 'attention' },
-  { src: 'src/assets/rttb.jpg', name: 'rttb', widths: [640, 1100, 1600], ratio: 3 / 2, position: 'centre' },
+  // bureaux de la RTTB à Danjoutin, vue de drone (photo fournie par Enzo)
+  { src: 'src/assets/rttb.jpg', name: 'rttb', widths: [640, 1100, 1600], ratio: 16 / 9, position: 'centre' },
   // vue aérienne de l'usine du Cheylas (dossier « Winoa Ressources »)
   { src: 'src/assets/winoa-usine.jpg', name: 'winoa', widths: [640, 1100, 1600], ratio: 8 / 3, position: 'centre' },
 ];

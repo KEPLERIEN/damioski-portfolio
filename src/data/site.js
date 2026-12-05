@@ -199,7 +199,7 @@ export const cases = {
       ['Période', 'Mai à juillet 2023'],
       ['Lieu', 'Rue des 3 Réseaux, 90400 Danjoutin'],
     ],
-    image: { name: 'rttb', widths: [640, 1100, 1600], w: 1600, h: 1067, alt: 'Façade des bureaux de la RTTB à Danjoutin, avec les utilitaires Optymo garés devant' },
+    image: { name: 'rttb', widths: [640, 1100, 1600], w: 1600, h: 900, alt: 'Vue aérienne des bureaux de la RTTB à Danjoutin : bâtiment au toit en dents de scie, entrée Optymo et parking' },
     sections: [
       {
         heading: 'Le contexte',

@@ -5,7 +5,7 @@ import Picture from '../components/Picture';
 import Mark from '../components/Mark';
 import SkillVisual from '../components/SkillVisual';
 import { WinoaLogo } from '../components/WinoaBrand';
-import { RttbStripe } from '../components/RttbBrand';
+import { RttbStripe, RttbLogo } from '../components/RttbBrand';
 
 // Couleur d'une lettre le long du coucher de soleil (violet → rose → orange).
 const STOPS = [[176, 124, 255], [255, 95, 162], [255, 138, 61]];
@@ -229,7 +229,14 @@ export default function Home() {
                       <WinoaLogo className="work__logo" />
                     </span>
                   )}
-                  {c.brand === 'rttb' && <RttbStripe className="work__stripe" />}
+                  {c.brand === 'rttb' && (
+                    <>
+                      <span className="work__brand work__brand--rttb" aria-hidden="true">
+                        <RttbLogo className="work__logo work__logo--rttb" />
+                      </span>
+                      <RttbStripe className="work__stripe" />
+                    </>
+                  )}
                 </div>
                 <div className="work__meta">
                   <span className="work__org">{c.org}</span>

@@ -12,5 +12,5 @@
 - [x] **Calendrier réel branché** : `CALDAV_URL` pointe sur la racine `https://nextcloud.damioski.de/remote.php/dav`, les 11 agendas d'événements du compte sont lus et additionnés (vérifié contre Nextcloud).
 - [x] **Une couleur par agenda** (couleurs Nextcloud), survol lumineux avec le nom de l'agenda et les horaires ; journées entières et événements de 24 h ou plus ignorés.
 - [ ] Choisir les agendas à ignorer si besoin (`CALDAV_EXCLUDE`), par exemple « Rendez-vous autres que moi ».
-- [ ] **Logo RTTB** : ajouter le logo officiel (SVG) dans l'en-tête de l'étude RTTB, à côté du bandeau.
-- [ ] **Photo RTTB** : en remplacer une plus nette si possible (bus Optymo, dépôt).
+- [x] **Logo RTTB** : logo officiel en tête de l'étude (version éclaircie sur fond sombre), en signature (version d'origine) et sur la carte de l'accueil.
+- [x] **Photo RTTB** : vue aérienne des bureaux de Danjoutin, en 16:9.
